@@ -66,3 +66,15 @@ h3{font-size:32px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 
+.portrait{position:absolute;inset:0;border:0;background:none;padding:0;cursor:crosshair;transform-origin:50% 100%;transition:transform .35s;transform:translateX(var(--dx,0)) rotate(var(--tilt,0deg))}
+.portrait .mask{width:94%;left:15%;top:6%;opacity:0;transition:opacity .27s;mask-image:radial-gradient(circle at var(--x,60%) var(--y,40%),black 0 18%,transparent 36%)}
+.portrait.active .mask,.portrait[aria-pressed=true] .mask{opacity:1}
+.portrait[aria-pressed=true] .mask{mask-image:radial-gradient(ellipse 34% 32% at 49% 38%,black 60%,transparent)}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 280px 220px at var(--mx,-500px) var(--my,-500px),#fff9,#a1a1a124 60%,transparent)}
+.hero>*{isolation:isolate}
+.btn,nav,.glass{border:1px solid #fff9;backdrop-filter:blur(15px) contrast(1.18);background:radial-gradient(ellipse at var(--shine,30%) 0%,#ffffff70,transparent 60%),linear-gradient(155deg,#505050,#111 54%,#292929);box-shadow:inset 0 2px 3px #fff9,inset 0 -2px 4px #0003,0 5px 15px #0002}
+.light,nav,.glass{background:radial-gradient(ellipse at var(--shine,30%) 0%,white,transparent 65%),linear-gradient(150deg,#ffffffa8,#ddd9 60%,#fff9);box-shadow:inset 0 2px 4px white,inset 0 -2px 4px #0002,0 5px 18px #0001}
+.glass b{background:linear-gradient(145deg,#555,#050505);color:white}
+.links{display:grid;gap:14px;align-content:start;white-space:nowrap}
+footer{text-align:center;font-size:12px;padding:24px;color:#555}
+footer a{text-decoration:underline}

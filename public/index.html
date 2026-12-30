@@ -17,7 +17,7 @@
 <div class="actions"><a class="btn" href="#work">View projects ↓</a><a class="btn light" href="Ammar-Altanany-CV.pdf" download>Download CV ⇩</a></div>
 <div class="stage">
 <div class="orbit"></div>
-<img src="ammar.webp" alt="Black and white portrait of Ammar Altanany">
+<button class="portrait" aria-label="Reveal Spider-Man mask" aria-pressed="false"><img src="ammar.webp" alt="Ammar Altanany"><img class="mask" src="mask.webp" alt=""></button>
 <a class="glass one" href="#null"><b>⌘</b><div>NULLSHIFT<small>Job engine</small></div>↗</a>
 <a class="glass two" href="#glitch"><b>⌁</b><div>Glitch<small>Discord builder</small></div>↗</a>
 <a class="glass three" href="#pixel"><b>✳</b><div>PIXEL<small>Desktop assistant</small></div>↗</a>
@@ -27,8 +27,8 @@
 <section id="work">
 <h2>Selected <i>projects</i></h2>
 <article id="null"><span>01</span><div><h3>NULLSHIFT</h3><em>TypeScript · Node.js · Redis · PostgreSQL</em><p>Send a slow job over HTTP and get an ID back while a worker handles it. I built the scheduler around leases and retries, with PostgreSQL keeping the history. In local tests, the v2.1 SDK accepted 1,129 submissions per second, up 71% from v2.0.</p></div><a href="https://github.com/merodev-coder/NULLSHIFT">GitHub ↗</a></article>
-<article id="glitch"><span>02</span><div><h3>Glitch</h3><em>React Flow · Node.js · discord.js · Redis</em><p>Build a Discord bot by connecting commands, conditions and actions. I made local previews run through the same engine as live events, so you can test a suggestion box or voting workflow without posting to your server.</p></div><a href="https://github.com/merodev-coder/Glitch">GitHub ↗</a></article>
-<article id="pixel"><span>03</span><div><h3>PIXEL</h3><em>Electron · Fastify · SQLite · Whisper.cpp</em><p>A Windows assistant in preview that takes typed or spoken commands. I built local dictation, folder permissions and persistent task history so you can see which file operations finished after a restart.</p></div><a href="https://github.com/merodev-coder/PIXEL">GitHub ↗</a></article>
+<article id="glitch"><span>02</span><div><h3>Glitch</h3><em>React Flow · Node.js · discord.js · Redis</em><p>Build a Discord bot by connecting commands, conditions and actions. I made local previews run through the same engine as live events, so you can test a suggestion box or voting workflow without posting to your server.</p></div><div class='links'><a href='https://glitch.merodev1310.workers.dev'>Live site ↗</a><a href='https://github.com/merodev-coder/glitch'>GitHub ↗</a></div></article>
+<article id="pixel"><span>03</span><div><h3>PIXEL</h3><em>Electron · Fastify · SQLite · Whisper.cpp</em><p>A Windows assistant in preview that takes typed or spoken commands. I built local dictation, folder permissions and persistent task history so you can see which file operations finished after a restart.</p></div><div class='links'><a href='https://pixel.merodev1310.workers.dev'>Live site ↗</a><a href='https://github.com/merodev-coder/pixel'>GitHub ↗</a></div></article>
 </section>
 <section id="about"><h2>About <i>me</i></h2>
 <p>I'm Ammar, a full-stack developer based in Cairo with a year and a half of experience. My favorite backend problems start with a question I keep coming back to. What happens to the user's work if the process stops halfway through?</p>
@@ -40,4 +40,7 @@ function tick(){document.querySelector('time').textContent=clock.format(new Date
 tick()
 setInterval(tick,10000)
 </script>
+<footer><a href="https://sketchfab.com/3d-models/spider-man-mask-ps4-33c0495b85824c7995b1baf044b7d2fa">Spider-Man Mask (PS4)</a> by <a href="https://sketchfab.com/jerrylxia">jerrylxia</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Recolored and rendered in monochrome</footer>
+<script src="motion.js"></script>
 </html>
+
