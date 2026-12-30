@@ -19,7 +19,6 @@ p{color:#585856;line-height:1.6;font-size:17px;margin:20px auto}
 img{width:100%;position:absolute;left:0;bottom:0}
 .orbit{position:absolute;inset:12% -50% 26%;border:1px solid #18181826;border-radius:100%;transform:rotate(-9deg)}
 .glass{position:absolute;text-align:left;gap:12px;background:linear-gradient(130deg,#ffffffd9,#ffffff59);backdrop-filter:blur(16px) saturate(140%);border:1px solid #fffe;box-shadow:inset 0 -1px 2px #0001,0 10px 32px #17152610;border-radius:19px;padding:16px;font-weight:600;transition:scale .3s;white-space:nowrap}
-.glass:hover{scale:1.08;background:#fffd}
 small{display:block;font-weight:400;color:#49494b;margin-top:5px}
 b{background:#dcfc88;width:36px;line-height:36px;border-radius:11px;text-align:center;font-size:22px}
 .one{right:76%;top:14%;transform:rotate(-10deg)}
@@ -73,25 +72,24 @@ h3{font-size:32px}
 .links{display:grid;gap:14px;align-content:start;white-space:nowrap}
 footer{text-align:center;font-size:12px;padding:24px;color:#555}
 footer a{text-decoration:underline}
-.stage .glass{inset:auto;left:50%;top:45%;transform:translate(-50%,-50%) translate(var(--ox),var(--oy)) rotate(var(--angle));z-index:2}
 .stage .orbit{inset:9% -44% 23%;transform:rotate(-6deg)}
-.preview{position:absolute;left:50%;top:100%;transform:translateX(-50%) translateX(var(--shift,0px));width:232px;padding:14px;border-radius:18px;background:#151515f5;color:white;white-space:normal;font:14px/1.4 Arial;text-align:left;box-shadow:0 14px 35px #0003;display:none}
-.preview strong{display:block;padding:14px 6px;text-align:center;background:#ffffff14;border:1px solid #fff3;border-radius:10px;margin-bottom:10px;font:13px monospace}
-.above .preview{top:auto;bottom:100%}
-.glass.show{z-index:5;scale:1;--angle:0deg!important;background:#fff}
-.show .preview{display:block}
 @media(max-width:680px){.stage .glass{padding:8px;gap:5px}.glass small{display:none}.stage .orbit{inset:9% 11% 23%}}
 
 .hero{background:#f8f8f6}
 .hero .flow{position:absolute;inset:-15%;width:130%;height:130%;pointer-events:none;color:#171715;stroke-opacity:.075}
 .flow use:first-child{stroke-opacity:1}
-.portrait{position:absolute;inset:0;background:none;border:0;padding:0;transform-origin:50% 100%;cursor:crosshair}
+.portrait{position:absolute;inset:0;background:none;border:0;padding:0;transform-origin:50% 100%;cursor:default}
 .portrait canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.stage .glass{transition:rotate .45s,box-shadow .35s;rotate:var(--angle);transform:translate(-50%,-50%) translate(var(--ox),var(--oy))}
-.show .preview{animation:appear .35s cubic-bezier(.2,.8,.3,1)}
-@keyframes appear{from{opacity:0;translate:0 6px}}
 @media(prefers-reduced-motion:no-preference){
 .flow g{animation:drift 24s ease-in-out infinite alternate;transform-origin:center}
 @keyframes drift{from{transform:rotate(-12deg) scale(1.1)}to{transform:rotate(17deg) scale(1.24)}}
 }
 .actions{margin-bottom:18px;z-index:3}.hero .flow{stroke-opacity:.05}.flow use:first-child{opacity:.032}
+
+.glass{pointer-events:none;user-select:none}
+.lens{position:fixed;top:0;left:0;width:220px;height:220px;pointer-events:none;z-index:20;border-radius:50%;backdrop-filter:url(#bend);mask-image:radial-gradient(black 45%,transparent 70%);background:radial-gradient(ellipse at 36% 24%,#fff2,transparent 55%)}
+@media(max-width:680px){
+ .stage .one{top:8%;right:min(70%,calc(50% + 50vw - 118px))}
+ .stage .two{top:62%;left:min(75%,calc(50% + 50vw - 96px))}
+ .stage .three{top:72%;right:min(74%,calc(50% + 50vw - 94px))}
+}

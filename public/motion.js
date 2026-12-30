@@ -11,18 +11,33 @@ fitted.width=fitted.height=960
 // Precompose once. The jaw feather ends well above the model's open collar.
 Promise.all([mask.decode(),face.querySelector('img').decode()]).then(()=>{
  const g=fitted.getContext('2d')
- g.drawImage(mask,115,58,902,902)
+ // Fit horizontal bands to the crown, eye line, nose, and chin.
+ // Rows use a 300-unit reference grid: destination y, source y, left, width.
+ const bands=[[0,35,-162,705],[40,49,-119,585],[66,61,-80,510],[94,75,-43,406],
+              [127,119,-17,365],[163,165,-26,378],[208,211,-40,410]]
+ for(let i=1;i<bands.length;i++){
+   const [y0,v0,l0,w0]=bands[i-1], [y1,v1,l1,w1]=bands[i]
+   for(let row=Math.round(y0*3.2);row<Math.round(y1*3.2);row++){
+     const t=(row/3.2-y0)/(y1-y0)
+     const v=(v0+(v1-v0)*t)*mask.height/300
+     const left=l0+(l1-l0)*t, width=w0+(w1-w0)*t
+     const fit=Math.max(0,1-Math.abs(row/3.2-94)/53)
+     const edges=[0,95,190,300]
+     const offsets=[0,43*fit,-8*fit,0]
+     for(let j=0;j<3;j++){
+       const a=edges[j],b=edges[j+1]
+       const start=left+width*a/300+offsets[j]
+       const end=left+width*b/300+offsets[j+1]
+       g.drawImage(mask,a*mask.width/300,v,(b-a)*mask.width/300,1,start*3.2,row,(end-start)*3.2+.6,1)
+     }
+   }
+ }
  g.globalCompositeOperation='destination-in'
  g.drawImage(face.querySelector('img'),0,0,960,960)
  const fade=g.createLinearGradient(0,0,0,960)
- for(const [stop,alpha] of [[0,0],[.14,0],[.23,1],[.52,1],[.625,0],[1,0]])
+ for(const [stop,alpha] of [[0,1],[.55,1],[.67,0],[1,0]])
    fade.addColorStop(stop,'rgba(0,0,0,'+alpha+')')
  g.fillStyle=fade
- g.fillRect(0,0,960,960)
- const side=g.createLinearGradient(0,0,960,0)
- side.addColorStop(.37,'transparent')
- side.addColorStop(.49,'black')
- g.fillStyle=side
  g.fillRect(0,0,960,960)
 })
 let px=0,py=0,dx=0,dy=0,hover=false,pinned=false
@@ -35,7 +50,7 @@ hero.onpointermove=e=>{
 }
 hero.onpointerleave=()=>{px=py=0}
 document.addEventListener('pointermove',e=>{
- const el=e.target.closest('.btn,.glass')
+ const el=e.target.closest('.btn')
  if(el)el.style.setProperty('--shine',e.clientX-el.getBoundingClientRect().left+'px')
 })
 face.onpointermove=e=>{
@@ -69,64 +84,43 @@ function reveal(now,dt){
    p.x+=(lead.x-p.x)*k
    p.y+=(lead.y-p.y)*k
    lead=p
-   const radius=(189-i*11+9*Math.sin(now*.003+i))*strength
+   const radius=(355-i*24+9*Math.sin(now*.003+i))*strength
    ctx.beginPath()
-   ctx.ellipse(p.x,p.y,radius,radius*.82,Math.sin(now*.002+i*.3)*.45,0,Math.PI*2)
+   ctx.ellipse(p.x,p.y,radius,radius*.94,Math.sin(now*.002+i*.3)*.45,0,Math.PI*2)
    ctx.fill()
  })
  ctx.globalCompositeOperation='source-in'
  ctx.drawImage(fitted,0,0)
 }
-const cards=[...document.querySelectorAll('.glass')]
-const stage=face.parentElement
-const samples=[
- ['POST /jobs → 202 → ✓','Track background jobs through queues, retries and completion.'],
- ['/suggest → Post → 👍','Connect a Discord command to a channel and add voting reactions.'],
- ['▂▃▆█▅▂  “Open project”','Control a Windows workspace by voice or text with local dictation.']
-]
-
-let phase=-2.66,last=0,active
+// A neutral displacement at the edge lets the glass blend into the page.
+const field=document.createElement('canvas')
+field.width=field.height=220
+const map=field.getContext('2d')
+const pixels=map.createImageData(220,220)
+for(let i=0;i<220*220;i++){
+ const u=(i%220-109.5)/110,v=(Math.floor(i/220)-109.5)/110
+ const weight=320*Math.max(0,1-u*u-v*v)**2
+ pixels.data.set([128-u*weight,128-v*weight,0,255],4*i)
+}
+map.putImageData(pixels,0,0)
+document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<filter id="bend" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+<feImage href="${field.toDataURL()}" width="220" height="220" result="field"/>
+<feDisplacementMap in="SourceGraphic" in2="field" scale="32" xChannelSelector="R" yChannelSelector="G"/>
+</filter></svg><div class="lens" hidden></div>`)
+const lens=document.querySelector('.lens')
+document.addEventListener('pointermove',e=>{
+ lens.hidden=reduced.matches||e.pointerType!=='mouse'
+ lens.style.transform='translate3d('+(e.clientX-110)+'px,'+(e.clientY-110)+'px,0)'
+})
+document.documentElement.onpointerleave=()=>lens.hidden=true
+let last=0
 function draw(now){
  reveal(now,Math.min(50,now-last))
- const w=stage.clientWidth,h=stage.clientHeight
- if(active || (last && reduced.matches)){last=now;requestAnimationFrame(draw);return}
- if(!active&&!reduced.matches)phase+=Math.min(50,now-last)*.000145
  last=now
- const radius=Math.min(w*.94,innerWidth/2-Math.max(...cards.map(a=>a.offsetWidth))/2-14)
- cards.forEach((c,i)=>{
- const t=phase+i*2*Math.PI/3
- const x=Math.cos(t)*radius
- const y=Math.sin(t)*h*(innerWidth<681?.424:.34)-x*.09
- c.style.setProperty('--ox',x+'px')
- c.style.setProperty('--oy',y+'px')
- c.style.setProperty('--angle',Math.cos(t)*7+'deg')
- })
  requestAnimationFrame(draw)
 }
-function hide(){active?.classList.remove('show');active=null}
-function show(c){
- hide();active=c;c.classList.add('show')
- const r=c.getBoundingClientRect(),x=r.left+r.width/2
- c.classList.toggle('above',r.bottom+160>hero.getBoundingClientRect().bottom)
- c.style.setProperty('--shift',Math.max(128-x,Math.min(0,innerWidth-128-x))+'px')
-}
-cards.forEach((c,i)=>{
- const preview=document.createElement('span')
- preview.className='preview'
- const demo=document.createElement('strong')
- demo.textContent=samples[i][0]
- preview.append(demo,samples[i][1])
- c.append(preview)
- c.onpointerenter=e=>{if(e.pointerType==='mouse')show(c)}
- c.onpointerleave=e=>{if(e.pointerType==='mouse'&&active===c)hide()}
- c.onfocus=()=>show(c)
- c.onblur=()=>{if(active===c)hide()}
- let first=false
- c.onpointerdown=e=>{first=e.pointerType==='touch'&&active!==c}
- c.onclick=e=>{if(first){e.preventDefault();show(c);first=false}else hide()}
-})
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.glass'))hide()})
-document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()})
-window.onresize=()=>{last=0}
 requestAnimationFrame(draw)
+
+
 
