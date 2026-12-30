@@ -67,7 +67,7 @@ h3{font-size:32px}
 
 
 .portrait{position:absolute;inset:0;border:0;background:none;padding:0;cursor:crosshair;transform-origin:50% 100%;transition:transform .35s;transform:translateX(var(--dx,0)) rotate(var(--tilt,0deg))}
-.portrait .mask{width:94%;left:15%;top:6%;opacity:0;transition:opacity .27s;mask-image:radial-gradient(circle at var(--x,60%) var(--y,40%),black 0 18%,transparent 36%)}
+.portrait .mask{width:94%;left:12%;top:6%;opacity:0;transition:opacity .27s;mask-image:radial-gradient(circle at var(--x,60%) var(--y,40%),black 0 18%,transparent 36%)}
 .portrait.active .mask,.portrait[aria-pressed=true] .mask{opacity:1}
 .portrait[aria-pressed=true] .mask{mask-image:radial-gradient(ellipse 34% 32% at 49% 38%,black 60%,transparent)}
 .hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 280px 220px at var(--mx,-500px) var(--my,-500px),#fff9,#a1a1a124 60%,transparent)}
@@ -78,3 +78,12 @@ h3{font-size:32px}
 .links{display:grid;gap:14px;align-content:start;white-space:nowrap}
 footer{text-align:center;font-size:12px;padding:24px;color:#555}
 footer a{text-decoration:underline}
+.stage .glass{inset:auto;left:50%;top:45%;transform:translate(-50%,-50%) translate(var(--ox),var(--oy)) rotate(var(--angle));z-index:2}
+.stage .orbit{inset:9% -44% 23%;transform:rotate(-6deg)}
+.preview{position:absolute;left:50%;top:100%;transform:translateX(-50%) translateX(var(--shift,0px));width:232px;padding:14px;border-radius:18px;background:#151515f5;color:white;white-space:normal;font:14px/1.4 Arial;text-align:left;box-shadow:0 14px 35px #0003;display:none}
+.preview strong{display:block;padding:14px 6px;text-align:center;background:#ffffff14;border:1px solid #fff3;border-radius:10px;margin-bottom:10px;font:13px monospace}
+.above .preview{top:auto;bottom:100%}
+.glass.show{z-index:5;scale:1;--angle:0deg!important;background:#fff}
+.show .preview{display:block}
+@media(max-width:680px){.stage .glass{padding:8px;gap:5px}.glass small{display:none}.stage .orbit{inset:9% 11% 23%}}
+
