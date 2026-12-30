@@ -11,38 +11,47 @@
 <a class="btn" href="mailto:merodev2099@gmail.com">Get in touch ↗</a>
 </header>
 <main id="home">
-<section class="hero"><svg class="flow" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><path id="wave" d="M-200 650 C300 820 120 40 540 230 S890 980 1150 480 S1600 140 1700 310"/></defs><g fill="none" stroke="currentColor"><use href="#wave" stroke-width="120" opacity=".045"/><use href="#wave" y="-170"/><use href="#wave" y="-210"/><use href="#wave" y="-270"/><use href="#wave" y="195"/><use href="#wave" y="250"/></g></svg>
-<h1>Ammar Altanany<br><i>Full-stack developer</i></h1>
+<section class="hero">
+<div class="intro">
+<div class="kicker">Full-stack developer</div>
+<h1>Ammar <i>Altanany</i></h1>
 <p>I build backend systems for automation and developer tools.</p>
-<div class="actions"><a class="btn" href="#work">View work ↓</a><a class="btn light" href="Ammar-Altanany-CV.pdf" download>Download CV ⇩</a></div>
+<div class="actions"><a class="btn" href="#work">Explore work ↓</a><a class="btn light" href="Ammar-Altanany-CV.pdf" download>Download CV <svg viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></a></div>
+</div>
 <div class="stage">
-<div class="orbit"></div>
-<button class="portrait" aria-label="Reveal Spider-Man mask" aria-pressed="false"><img src="ammar.webp" alt="Ammar Altanany"><canvas width="960" height="960" aria-hidden="true"></canvas></button>
-<div class="glass one"><b>⌘</b><div>NULLSHIFT<small>Job engine</small></div></div>
-<div class="glass two"><b>⌁</b><div>Glitch<small>Discord builder</small></div></div>
-<div class="glass three"><b>✳</b><div>PIXEL<small>Desktop assistant</small></div></div>
+<svg class="threads" viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden="true">
+<defs><path id="thread" d="M-100 170 Q220 -10 520 225 T1030 230 T1560 140"/></defs>
+<g id="lines"></g></svg>
+<img src="ammar.webp" alt="Ammar Altanany" width="1254" height="1254">
+<div class="glass one"><b><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></b><div>NULLSHIFT<small>Job engine</small></div></div>
+<div class="glass two"><b><svg viewBox="0 0 24 24"><path d="M3 3h18v14H11l-6 5v-5H3zM7 9h3m4 0h3"/></svg></b><div>Glitch<small>Discord builder</small></div></div>
+<div class="glass three"><b><svg viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-16v12m5-8v4"/></svg></b><div>PIXEL<small>Desktop assistant</small></div></div>
 </div>
 <aside>Cairo, Egypt<br><time></time></aside><a class="scroll" href="#work">Scroll to explore ↓</a>
 </section>
 <section id="work">
-<h2>Work <i>experience</i></h2>
-<article id="null"><span>01</span><div><h3>NULLSHIFT</h3><em>TypeScript · Node.js · Redis · PostgreSQL</em><p>Send a slow job over HTTP and get an ID back while a worker handles it. I built the scheduler around leases and retries, with PostgreSQL keeping the history. In local tests, the v2.1 SDK accepted 1,129 submissions per second, up 71% from v2.0.</p></div><a href="https://github.com/merodev-coder/NULLSHIFT">GitHub ↗</a></article>
+<div class="meta">Independent development &nbsp; / &nbsp; 01 — 03</div><h2>Work <i>experience</i></h2>
+<article id="null"><span>01</span><div><h3>NULLSHIFT</h3><em>TypeScript · Node.js · Redis · PostgreSQL</em><p>I built a background job engine that returns a job ID while workers handle longer tasks. Redis manages leases and retries, and PostgreSQL stores the history. In local tests, the SDK accepted 1,129 jobs per second, up 71% from v2.0.</p></div><a href="https://github.com/merodev-coder/NULLSHIFT">GitHub ↗</a></article>
 <article id="glitch"><span>02</span><div><h3>Glitch</h3><em>React Flow · Node.js · discord.js · Redis</em><p>Build a Discord bot by connecting commands, conditions and actions. I made local previews run through the same engine as live events, so you can test a suggestion box or voting workflow without posting to your server.</p></div><div class='links'><a href='https://glitch.merodev1310.workers.dev'>Live site ↗</a><a href='https://github.com/merodev-coder/glitch'>GitHub ↗</a></div></article>
 <article id="pixel"><span>03</span><div><h3>PIXEL</h3><em>Electron · Fastify · SQLite · Whisper.cpp</em><p>A Windows assistant in preview that takes typed or spoken commands. I built local dictation, folder permissions and persistent task history so you can see which file operations finished after a restart.</p></div><div class='links'><a href='https://pixel.merodev1310.workers.dev'>Live site ↗</a><a href='https://github.com/merodev-coder/pixel'>GitHub ↗</a></div></article>
 </section>
 <section id="about"><h2>About <i>me</i></h2>
-<p>I'm Ammar, a full-stack developer based in Cairo with a year and a half of experience. My favorite backend problems start with a question I keep coming back to. What happens to the user's work if the process stops halfway through?</p>
+<p>I'm Ammar, a full-stack developer based in Cairo with a year and a half of experience. I like working on the parts of a product that keep going after you close the tab, from retrying a failed job to saving a voice command’s progress.</p>
 <a class="btn" href="mailto:merodev2099@gmail.com">merodev2099@gmail.com ↗</a> <a class="btn light" href="#home">Back to top ↑</a></section>
 </main>
+<script>
+const lines=document.getElementById('lines')
+for(let i=-15;i<=15;i++){
+ const strand=document.createElementNS('http://www.w3.org/2000/svg','use')
+ strand.setAttribute('href','#thread')
+ strand.setAttribute('transform','translate(720 250) rotate('+i*.45+') scale(1 '+(1+i*.035)+') translate(-720 -250)')
+ lines.append(strand)
+}
+</script>
 <script>
 const clock = new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit'})
 function tick(){document.querySelector('time').textContent=clock.format(new Date())}
 tick()
 setInterval(tick,10000)
 </script>
-<footer><a href="https://sketchfab.com/3d-models/spider-man-mask-ps4-33c0495b85824c7995b1baf044b7d2fa">Spider-Man Mask (PS4)</a> by <a href="https://sketchfab.com/jerrylxia">jerrylxia</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Recolored and rendered in monochrome</footer>
-<script src="motion.js"></script>
 </html>
-
-
-
