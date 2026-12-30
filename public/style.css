@@ -66,11 +66,6 @@ h3{font-size:32px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 
-.portrait{position:absolute;inset:0;border:0;background:none;padding:0;cursor:crosshair;transform-origin:50% 100%;transition:transform .35s;transform:translateX(var(--dx,0)) rotate(var(--tilt,0deg))}
-.portrait .mask{width:94%;left:12%;top:6%;opacity:0;transition:opacity .27s;mask-image:radial-gradient(circle at var(--x,60%) var(--y,40%),black 0 18%,transparent 36%)}
-.portrait.active .mask,.portrait[aria-pressed=true] .mask{opacity:1}
-.portrait[aria-pressed=true] .mask{mask-image:radial-gradient(ellipse 34% 32% at 49% 38%,black 60%,transparent)}
-.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 280px 220px at var(--mx,-500px) var(--my,-500px),#fff9,#a1a1a124 60%,transparent)}
 .hero>*{isolation:isolate}
 .btn,nav,.glass{border:1px solid #fff9;backdrop-filter:blur(15px) contrast(1.18);background:radial-gradient(ellipse at var(--shine,30%) 0%,#ffffff70,transparent 60%),linear-gradient(155deg,#505050,#111 54%,#292929);box-shadow:inset 0 2px 3px #fff9,inset 0 -2px 4px #0003,0 5px 15px #0002}
 .light,nav,.glass{background:radial-gradient(ellipse at var(--shine,30%) 0%,white,transparent 65%),linear-gradient(150deg,#ffffffa8,#ddd9 60%,#fff9);box-shadow:inset 0 2px 4px white,inset 0 -2px 4px #0002,0 5px 18px #0001}
@@ -87,3 +82,16 @@ footer a{text-decoration:underline}
 .show .preview{display:block}
 @media(max-width:680px){.stage .glass{padding:8px;gap:5px}.glass small{display:none}.stage .orbit{inset:9% 11% 23%}}
 
+.hero{background:#f8f8f6}
+.hero .flow{position:absolute;inset:-15%;width:130%;height:130%;pointer-events:none;color:#171715;stroke-opacity:.075}
+.flow use:first-child{stroke-opacity:1}
+.portrait{position:absolute;inset:0;background:none;border:0;padding:0;transform-origin:50% 100%;cursor:crosshair}
+.portrait canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage .glass{transition:rotate .45s,box-shadow .35s;rotate:var(--angle);transform:translate(-50%,-50%) translate(var(--ox),var(--oy))}
+.show .preview{animation:appear .35s cubic-bezier(.2,.8,.3,1)}
+@keyframes appear{from{opacity:0;translate:0 6px}}
+@media(prefers-reduced-motion:no-preference){
+.flow g{animation:drift 24s ease-in-out infinite alternate;transform-origin:center}
+@keyframes drift{from{transform:rotate(-12deg) scale(1.1)}to{transform:rotate(17deg) scale(1.24)}}
+}
+.actions{margin-bottom:18px;z-index:3}.hero .flow{stroke-opacity:.05}.flow use:first-child{opacity:.032}
