@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="style.css">
 <header>
 <a class="brand" href="#home">Ammar<span>✳</span></a>
-<nav><a href="#work">Experience</a><a href="#contributions">Open source</a><a href="#about">About</a></nav>
+<nav><a href="#work">Experience</a><a href="#contributions">Open source</a><a href="#skills">Skills</a><a href="#about">About</a></nav>
 <a class="btn" href="mailto:merodev2099@gmail.com">Get in touch ↗</a>
 </header>
 <main id="home">
@@ -52,12 +52,51 @@
 <div class="result">12 checks with simulated responses</div>
 </a>
 </div>
-<a class="more" href="https://github.com/pulls?q=is%3Apr+author%3Amerodev-coder">All my pull requests on GitHub ↗</a>
+<a class="more" href="https://github.com/search?q=author%3Amerodev-coder+is%3Apr&amp;type=pullrequests">All my pull requests on GitHub ↗</a>
+</section>
+
+<section id="benchmark" class="block split">
+<div>
+<div class="meta">NULLSHIFT &nbsp; / &nbsp; Local benchmark</div>
+<h2>Under <i>load</i></h2>
+<p>How quickly can a client submit work and move on? I tested three configurations on the same Windows machine, sending 300 echo requests with ten concurrent clients per run.</p>
+<p>The default SDK accepted 71% more jobs per second in v2.1. Latency varied across runs, with one default run reaching 70.19 ms at the 99th percentile.</p>
+<a class="more" href="https://github.com/merodev-coder/NULLSHIFT#v21-test-results">Read the test results ↗</a>
+</div>
+<div class="plot">
+<div role="group" aria-label="Benchmark metric">
+<button aria-pressed="true">Throughput</button>
+<button aria-pressed="false">P95</button>
+<button aria-pressed="false">P99</button>
+</div>
+<div aria-live="polite">
+<p id="units"></p>
+<div class="bar">v2.0 baseline <strong></strong><div></div></div>
+<div class="bar">v2.1 default <strong></strong><div></div></div>
+<div class="bar">v2.1 Node transport <strong></strong><div></div></div>
+</div>
+<small>Median of three runs per configuration</small>
+</div>
+</section>
+<section id="skills" class="block">
+<div class="meta">Tools &amp; techniques</div>
+<h2>Technical <i>skills</i></h2>
+<details open><summary>Backend development</summary><p>TypeScript, Node.js, Fastify and HTTP APIs. In NULLSHIFT I separated job submission from execution so clients can track work by ID while workers handle retries.</p></details>
+<details><summary>Data &amp; persistence</summary><p>Redis for scheduling and server settings, PostgreSQL for job history, and SQLite with Drizzle ORM for local task records in PIXEL.</p></details>
+<details><summary>Interfaces &amp; desktop apps</summary><p>I use React and React Flow to map Discord workflows in Glitch. In PIXEL, Electron connects the desktop interface to local voice commands through Whisper.cpp.</p></details>
+<details><summary>Testing &amp; automation</summary><p>I use Vitest, the Node.js test runner and GitHub Actions. For PIXEL, Windows CI covers installation, upgrades, task persistence and removal.</p></details>
 </section>
 
 <section id="about"><h2>About <i>me</i></h2>
 <p>I'm Ammar, a full-stack developer based in Cairo with a year and a half of experience. I like working on the parts of a product that keep going after you close the tab, from retrying a failed job to saving a voice command’s progress.</p>
-<a class="btn" href="mailto:merodev2099@gmail.com">merodev2099@gmail.com ↗</a> <a class="btn light" href="#home">Back to top ↑</a></section>
+<a class="btn light" href="Ammar-Altanany-CV.pdf" download>Download CV ↓</a>
+</section>
+<footer class="block" id="contact">
+<div class="meta">Contact &nbsp; / &nbsp; Cairo, Egypt</div>
+<h2>Let’s <i>talk</i></h2>
+<a class="email" href="mailto:merodev2099@gmail.com">merodev2099@gmail.com ↗</a>
+<div class="footer-links"><a href="https://github.com/merodev-coder">GitHub ↗</a><a href="#contributions">Open source</a><a href="#home">Back to top ↑</a></div>
+</footer>
 </main>
 <script>
 const lines=document.getElementById('lines')
@@ -74,5 +113,23 @@ function tick(){document.querySelector('time').textContent=clock.format(new Date
 tick()
 setInterval(tick,10000)
 </script>
+<script>
+const metrics=[
+ ['Submissions per second · Higher is better',661,1129,1257],
+ ['95th percentile latency (ms) · Lower is better',18.49,13.87,11.60],
+ ['99th percentile latency (ms) · Lower is better',115.23,16.24,15.05]
+]
+const buttons=document.querySelectorAll('.plot button')
+function compare(index){
+ const [label,...values]=metrics[index]
+ document.querySelector('#units').textContent=label
+ buttons.forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
+ document.querySelectorAll('.bar').forEach((bar,i)=>{
+   bar.querySelector('strong').textContent=values[i].toLocaleString('en-US',{minimumFractionDigits:index?2:0})
+   bar.style.setProperty('--value',values[i]/Math.max(...values))
+ })
+}
+buttons.forEach((button,i)=>button.onclick=()=>compare(i))
+compare(0)
+</script>
 </html>
-
