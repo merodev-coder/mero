@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="style.css">
 <header>
 <a class="brand" href="#home">Ammar<span>✳</span></a>
-<nav><a href="#work">Experience</a><a href="#about">About</a><a href="https://github.com/merodev-coder">GitHub ↗</a></nav>
+<nav><a href="#work">Experience</a><a href="#contributions">Open source</a><a href="#about">About</a></nav>
 <a class="btn" href="mailto:merodev2099@gmail.com">Get in touch ↗</a>
 </header>
 <main id="home">
@@ -35,6 +35,26 @@
 <article id="glitch"><span>02</span><div><h3>Glitch</h3><em>React Flow · Node.js · discord.js · Redis</em><p>Build a Discord bot by connecting commands, conditions and actions. I made local previews run through the same engine as live events, so you can test a suggestion box or voting workflow without posting to your server.</p></div><div class='links'><a href='https://glitch.merodev1310.workers.dev'>Live site ↗</a><a href='https://github.com/merodev-coder/glitch'>GitHub ↗</a></div></article>
 <article id="pixel"><span>03</span><div><h3>PIXEL</h3><em>Electron · Fastify · SQLite · Whisper.cpp</em><p>A Windows assistant in preview that takes typed or spoken commands. I built local dictation, folder permissions and persistent task history so you can see which file operations finished after a restart.</p></div><div class='links'><a href='https://pixel.merodev1310.workers.dev'>Live site ↗</a><a href='https://github.com/merodev-coder/pixel'>GitHub ↗</a></div></article>
 </section>
+<section id="contributions" class="block">
+<div class="meta">GitHub &nbsp; / &nbsp; Pull requests</div>
+<h2>Open <i>source</i></h2>
+<div class="prs">
+<a class="pr" href="https://github.com/redis/ioredis/pull/2426">
+<div class="repo">redis / ioredis <span>#2426 ↗</span></div>
+<h3>Testing across Redis versions</h3>
+<p>I updated the scan stream tests to skip only the options a server doesn’t support. I also changed how the hash test reads the stream so errors reach Mocha and the connection closes on failure.</p>
+<div class="result">10 tests passed on Redis 8.12.2</div>
+</a>
+<a class="pr" href="https://github.com/taskforcesh/bullmq/pull/5558">
+<div class="repo">taskforcesh / bullmq <span>#5558 ↗</span></div>
+<h3>When will more workers help?</h3>
+<p>A group can have 100 jobs waiting and no free slots. I wrote a Node.js example for the BullMQ guide that checks group status and estimates how many jobs can actually start.</p>
+<div class="result">12 checks with simulated responses</div>
+</a>
+</div>
+<a class="more" href="https://github.com/pulls?q=is%3Apr+author%3Amerodev-coder">All my pull requests on GitHub ↗</a>
+</section>
+
 <section id="about"><h2>About <i>me</i></h2>
 <p>I'm Ammar, a full-stack developer based in Cairo with a year and a half of experience. I like working on the parts of a product that keep going after you close the tab, from retrying a failed job to saving a voice command’s progress.</p>
 <a class="btn" href="mailto:merodev2099@gmail.com">merodev2099@gmail.com ↗</a> <a class="btn light" href="#home">Back to top ↑</a></section>
@@ -55,3 +75,4 @@ tick()
 setInterval(tick,10000)
 </script>
 </html>
+
